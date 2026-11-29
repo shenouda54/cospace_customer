@@ -4,6 +4,8 @@ import 'package:intl/intl.dart';
 import 'package:cospace_customer/core/constants/app_colors.dart';
 import 'package:cospace_customer/core/constants/app_constants.dart';
 import 'package:cospace_customer/core/constants/app_sizes.dart';
+import 'package:cospace_customer/features/auth/view_model/auth_cubit.dart';
+import 'package:cospace_customer/features/auth/view_model/auth_state.dart';
 import 'package:cospace_customer/features/reservation/model/booking_model.dart';
 import 'package:cospace_customer/features/reservation/view_model/customer_bookings_cubit.dart';
 import 'package:cospace_customer/features/reservation/view_model/customer_bookings_state.dart';
@@ -68,6 +70,10 @@ class _EditBookingSheetState extends State<EditBookingSheet> {
   void _onSave(BuildContext context) {
     final cubit = context.read<CustomerBookingsCubit>();
     final nav = Navigator.of(context);
+    final authState = context.read<AuthCubit>().state;
+    final customerName = authState is AuthAuthenticated
+        ? authState.user.fullName
+        : null;
 
     if (_hasSlotChanged) {
       // Reschedule slot atomically
@@ -77,6 +83,7 @@ class _EditBookingSheetState extends State<EditBookingSheet> {
         newDate: _selectedDate,
         newTimeSlot: _selectedTimeSlot,
         newSeats: _seatsCount,
+        customerName: customerName,
       )
           .then((_) {
         if (mounted) nav.pop();
@@ -85,8 +92,9 @@ class _EditBookingSheetState extends State<EditBookingSheet> {
       // Pure Partial Update: sending ONLY seatsCount
       cubit
           .updateSeatsCount(
-        bookingId: widget.booking.id,
+        booking: widget.booking,
         newSeats: _seatsCount,
+        customerName: customerName,
       )
           .then((_) {
         if (mounted) nav.pop();

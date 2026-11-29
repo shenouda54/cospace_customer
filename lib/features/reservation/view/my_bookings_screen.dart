@@ -37,6 +37,10 @@ class _MyBookingsView extends StatelessWidget {
 
   void _confirmCancel(BuildContext context, BookingModel booking) {
     final cubit = context.read<CustomerBookingsCubit>();
+    final authState = context.read<AuthCubit>().state;
+    final customerName = authState is AuthAuthenticated
+        ? authState.user.fullName
+        : null;
 
     showDialog(
       context: context,
@@ -69,7 +73,7 @@ class _MyBookingsView extends StatelessWidget {
             ),
             onPressed: () {
               Navigator.of(ctx).pop();
-              cubit.cancelBooking(booking.id);
+              cubit.cancelBooking(booking, customerName: customerName);
             },
             child: const Text('تأكيد الإلغاء'),
           ),
