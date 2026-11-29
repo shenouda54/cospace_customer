@@ -86,7 +86,7 @@ class ReservationSlotsLoaded extends ReservationState {
     );
   }
 
-  /// A slot is taken when this room is already booked on the selected date.
+  /// A slot is taken when this room is already booked on the selected date and not cancelled.
   bool isSlotBooked(int roomNumber, String timeSlot) {
     final date = selectedDate;
     if (date == null) return false;
@@ -94,7 +94,8 @@ class ReservationSlotsLoaded extends ReservationState {
       (booking) =>
           booking.roomNumber == roomNumber &&
           booking.date == date &&
-          booking.timeSlot == timeSlot,
+          booking.timeSlot == timeSlot &&
+          !booking.isCancelled,
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 import 'package:cospace_customer/core/services/firebase_service.dart';
 
 /// Dispatches a notification event to the Vendor app upon successful booking.
@@ -19,9 +20,7 @@ class VendorNotificationDispatcher {
     if (!FirebaseService.instance.isInitialized) return;
 
     try {
-      await FirebaseService.instance.firestore
-          .collection('vendor_notifications')
-          .add({
+      await FirebaseService.instance.vendorNotificationsRef.add({
         'venueId': venueId,
         'venueName': venueName,
         'customerName': customerName,
@@ -31,6 +30,8 @@ class VendorNotificationDispatcher {
         'createdAt': FieldValue.serverTimestamp(),
         'isRead': false,
       });
-    } catch (_) {}
+    } catch (error) {
+      debugPrint('Failed to dispatch vendor booking notification: $error');
+    }
   }
 }

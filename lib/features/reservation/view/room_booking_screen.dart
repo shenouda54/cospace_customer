@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:cospace_customer/core/constants/app_fonts.dart';
 import 'package:cospace_customer/core/constants/app_icons.dart';
 import 'package:cospace_customer/core/constants/app_sizes.dart';
-import 'package:cospace_customer/core/services/firebase_service.dart';
 import 'package:cospace_customer/core/utils/extensions/context_extensions.dart';
 import 'package:cospace_customer/features/auth/view_model/auth_cubit.dart';
 import 'package:cospace_customer/features/auth/view_model/auth_state.dart';
@@ -14,6 +13,8 @@ import 'package:cospace_customer/features/reservation/widgets/guests_seat_counte
 import 'package:cospace_customer/features/reservation/widgets/reservation_date_picker.dart';
 import 'package:cospace_customer/features/reservation/widgets/realtime_time_slots_wrap.dart';
 import 'package:cospace_customer/shared/custom_button.dart';
+
+import '../../../core/services/firebase_service.dart';
 
 /// Booking configuration screen (Figure 4).
 class RoomBookingScreen extends StatefulWidget {

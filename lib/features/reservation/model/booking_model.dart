@@ -10,6 +10,7 @@ class BookingModel extends Equatable {
   final int seatsCount;
   final String date;
   final String timeSlot;
+  final String status;
   final DateTime? createdAt;
 
   const BookingModel({
@@ -21,8 +22,37 @@ class BookingModel extends Equatable {
     required this.seatsCount,
     required this.date,
     required this.timeSlot,
+    this.status = 'confirmed',
     this.createdAt,
   });
+
+  bool get isCancelled => status == 'cancelled';
+
+  BookingModel copyWith({
+    String? id,
+    String? venueId,
+    String? venueName,
+    String? customerId,
+    int? roomNumber,
+    int? seatsCount,
+    String? date,
+    String? timeSlot,
+    String? status,
+    DateTime? createdAt,
+  }) {
+    return BookingModel(
+      id: id ?? this.id,
+      venueId: venueId ?? this.venueId,
+      venueName: venueName ?? this.venueName,
+      customerId: customerId ?? this.customerId,
+      roomNumber: roomNumber ?? this.roomNumber,
+      seatsCount: seatsCount ?? this.seatsCount,
+      date: date ?? this.date,
+      timeSlot: timeSlot ?? this.timeSlot,
+      status: status ?? this.status,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
 
   /// Document id that locks one room to one date and time slot.
   String get uniqueSlotLockId => '${venueId}_room${roomNumber}_${date}_$timeSlot';
@@ -37,6 +67,7 @@ class BookingModel extends Equatable {
       seatsCount: _asInt(json['seatsCount'], fallback: 1),
       date: json['date'] as String? ?? '',
       timeSlot: json['timeSlot'] as String? ?? '',
+      status: json['status'] as String? ?? 'confirmed',
       createdAt: _parseCreatedAt(json['createdAt']),
     );
   }
@@ -50,6 +81,7 @@ class BookingModel extends Equatable {
         'seatsCount': seatsCount,
         'date': date,
         'timeSlot': timeSlot,
+        'status': status,
         if (createdAt != null) 'createdAt': createdAt!.toIso8601String(),
       };
 
@@ -63,6 +95,7 @@ class BookingModel extends Equatable {
         seatsCount,
         date,
         timeSlot,
+        status,
         createdAt,
       ];
 }

@@ -32,6 +32,7 @@ void main() {
         'seatsCount': 6,
         'date': '2026-06-09',
         'timeSlot': '13:00',
+        'status': 'confirmed',
       };
 
       final model = BookingModel.fromJson(json);
@@ -39,7 +40,30 @@ void main() {
       expect(model.seatsCount, 6);
       expect(model.date, '2026-06-09');
       expect(model.timeSlot, '13:00');
+      expect(model.status, 'confirmed');
+      expect(model.isCancelled, false);
       expect(model.toJson(), json);
+    });
+
+    test('BookingModel cancellation and copyWith', () {
+      const model = BookingModel(
+        id: 'res_1',
+        venueId: 'venue_123',
+        venueName: 'Workspace Hub',
+        customerId: 'cust_456',
+        roomNumber: 3,
+        seatsCount: 4,
+        date: '2026-06-09',
+        timeSlot: '13:00',
+      );
+      expect(model.isCancelled, false);
+
+      final cancelled = model.copyWith(status: 'cancelled');
+      expect(cancelled.isCancelled, true);
+      expect(cancelled.status, 'cancelled');
+
+      final seatsUpdated = model.copyWith(seatsCount: 6);
+      expect(seatsUpdated.seatsCount, 6);
     });
 
     test('AppConstants constraints are verified', () {

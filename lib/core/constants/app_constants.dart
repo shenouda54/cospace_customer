@@ -20,4 +20,5 @@ abstract final class AppConstants {
   static const String categoriesCollection = 'categories';
   static const String venuesCollection = 'venues';
   static const String bookingsCollection = 'bookings';
+  static const String vendorNotificationsCollection = 'vendor_notifications';
 }

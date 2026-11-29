@@ -11,6 +11,7 @@ import 'package:cospace_customer/features/home/view_model/home_state.dart';
 import 'package:cospace_customer/features/home/widgets/categories_horizontal_list.dart';
 import 'package:cospace_customer/features/home/widgets/venue_search_bar.dart';
 import 'package:cospace_customer/features/home/widgets/customer_venue_card.dart';
+import 'package:cospace_customer/features/reservation/view/my_bookings_screen.dart';
 import 'package:cospace_customer/shared/app_shimmer.dart';
 import 'package:cospace_customer/shared/empty_error_states.dart';
 
@@ -35,6 +36,17 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
       appBar: AppBar(
         title: Text(context.l10n.appTitle),
         actions: [
+          IconButton(
+            tooltip: 'حجوزاتي',
+            icon: const Icon(Icons.bookmark_border_rounded),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const MyBookingsScreen(),
+                ),
+              );
+            },
+          ),
           IconButton(
             tooltip: context.l10n.theme,
             icon: Icon(

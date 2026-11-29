@@ -64,12 +64,18 @@ class _VenueDetailsScreenState extends State<VenueDetailsScreen> {
 
   void _confirm() {
     final authState = context.read<AuthCubit>().state;
-    final customerId =
-        authState is AuthAuthenticated ? authState.user.uid : '';
+    final user = authState is AuthAuthenticated ? authState.user : null;
+    final customerId = user?.uid ?? '';
+    final customerName = (user?.fullName.trim().isNotEmpty ?? false)
+        ? user!.fullName.trim()
+        : (user?.email.trim().isNotEmpty ?? false)
+            ? user!.email.trim()
+            : 'Customer';
     context.read<ReservationCubit>().confirmRealtimeBooking(
           venueId: widget.venue.id,
           venueName: widget.venue.name,
           customerId: customerId,
+          customerName: customerName,
         );
   }
 

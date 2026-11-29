@@ -9,11 +9,16 @@ import 'package:cospace_customer/features/reservation/view_model/reservation_sta
 
 /// Cubit for room selection and real-time slot booking.
 class ReservationCubit extends Cubit<ReservationState> {
-  ReservationCubit({ReservationRepository? reservationRepository})
-      : _repository = reservationRepository ?? ReservationRepository(),
+  ReservationCubit({
+    ReservationRepository? reservationRepository,
+    VendorNotificationDispatcher? notificationDispatcher,
+  })  : _repository = reservationRepository ?? ReservationRepository(),
+        _notificationDispatcher =
+            notificationDispatcher ?? VendorNotificationDispatcher.instance,
         super(const ReservationInitial());
 
   final ReservationRepository _repository;
+  final VendorNotificationDispatcher _notificationDispatcher;
   StreamSubscription<List<BookingModel>>? _bookingSubscription;
 
   /// Starts a booking session and listens to this venue's bookings.
@@ -134,7 +139,7 @@ class ReservationCubit extends Cubit<ReservationState> {
       );
 
       // Dispatch booking notification to vendor app in real-time
-      await VendorNotificationDispatcher.instance.dispatchBookingNotification(
+      await _notificationDispatcher.dispatchBookingNotification(
         venueId: venueId,
         venueName: venueName,
         customerName: customerName ?? customerId,

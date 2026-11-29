@@ -47,4 +47,7 @@ class FirebaseService {
 
   CollectionReference<Map<String, dynamic>> get bookingsRef =>
       firestore.collection(AppConstants.bookingsCollection);
+
+  CollectionReference<Map<String, dynamic>> get vendorNotificationsRef =>
+      firestore.collection(AppConstants.vendorNotificationsCollection);
 }
