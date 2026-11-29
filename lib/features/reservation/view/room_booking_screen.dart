@@ -168,10 +168,15 @@ class _RoomBookingScreenState extends State<RoomBookingScreen> {
                     final customerId = authState is AuthAuthenticated
                         ? authState.user.uid
                         : (FirebaseService.instance.currentUser?.uid ?? '');
+                    final customerName = authState is AuthAuthenticated
+                        ? authState.user.fullName
+                        : (FirebaseService.instance.currentUser?.displayName ??
+                            'Customer');
                     context.read<ReservationCubit>().confirmRealtimeBooking(
                           venueId: widget.venue.id,
                           venueName: widget.venue.name,
                           customerId: customerId,
+                          customerName: customerName,
                         );
                   },
                 ),

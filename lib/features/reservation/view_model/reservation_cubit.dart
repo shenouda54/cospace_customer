@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:cospace_customer/core/constants/app_constants.dart';
+import 'package:cospace_customer/core/services/vendor_notification_dispatcher.dart';
 import 'package:cospace_customer/core/utils/extensions/date_extensions.dart';
 import 'package:cospace_customer/features/reservation/model/booking_model.dart';
 import 'package:cospace_customer/features/reservation/model/reservation_repository.dart';
@@ -85,6 +86,7 @@ class ReservationCubit extends Cubit<ReservationState> {
     required String venueId,
     required String venueName,
     required String customerId,
+    String? customerName,
   }) async {
     final current = state;
     if (current is! ReservationSlotsLoaded || current.isSubmitting) return;
@@ -130,6 +132,17 @@ class ReservationCubit extends Cubit<ReservationState> {
           timeSlot: current.selectedTimeSlot!,
         ),
       );
+
+      // Dispatch booking notification to vendor app in real-time
+      await VendorNotificationDispatcher.instance.dispatchBookingNotification(
+        venueId: venueId,
+        venueName: venueName,
+        customerName: customerName ?? customerId,
+        roomNumber: current.selectedRoomNumber!,
+        reservationDate: current.selectedDate!,
+        timeSlot: current.selectedTimeSlot!,
+      );
+
       _notify(BookingNotice.success, isSubmitting: false);
     } on SlotAlreadyBookedException {
       _notify(BookingNotice.slotTaken, isSubmitting: false, clearTimeSlot: true);
